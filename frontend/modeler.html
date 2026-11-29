@@ -102,8 +102,9 @@
     <input type="file" id="file-input" style="display: none;" accept=".bpmn, .xml">
     <button onclick="document.getElementById('file-input').click()">Datei öffnen</button>
     <div class="divider"></div>
-    <button id="download-xml" class="btn-secondary">BPMN speichern</button>
-    <button id="download-svg" class="btn-secondary">SVG speichern</button>
+    <button id="save-library" class="btn-new">💾 In Bibliothek speichern</button>
+    <button id="download-xml" class="btn-secondary">⬇️ BPMN herunterladen</button>
+    <button id="download-svg" class="btn-secondary">⬇️ SVG herunterladen</button>
   </div>
 
   <div id="canvas"></div>
@@ -174,6 +175,37 @@
         downloadFile('prozess.svg', svg);
       } catch (err) {
         console.error('Fehler beim Exportieren des SVG:', err);
+      }
+    });
+
+    // In die Diagramm-Bibliothek speichern (persistiert serverseitig, SQLite)
+    document.getElementById('save-library').addEventListener('click', async () => {
+      try {
+        const { xml } = await bpmnModeler.saveXML({ format: true });
+        const match = xml.match(/<bpmn:process[^>]*\sid="([^"]+)"/);
+        const pid = match ? match[1] : 'Process_1';
+        const defName = pid.replace(/^Process_?/, '').replace(/[_-]+/g, ' ').trim();
+        const name = prompt('Name für das Diagramm:', defName || 'Prozess');
+        if (!name || !name.trim()) return;
+        let pdef = {};
+        try {
+          const storedPd = localStorage.getItem('bpmn-editor-process-def');
+          if (storedPd) pdef = JSON.parse(storedPd) || {};
+        } catch (e) { pdef = {}; }
+        const res = await fetch('/api/diagrams', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: name.trim(), process_id: pid, bpmn_xml: xml, process_definition: pdef })
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          alert('Speichern fehlgeschlagen: ' + (err.detail || ('HTTP ' + res.status)));
+          return;
+        }
+        const saved = await res.json();
+        alert('✓ „' + saved.name + '" in der Bibliothek gespeichert.\nProzess-ID: ' + saved.process_id);
+      } catch (err) {
+        alert('Speichern fehlgeschlagen: ' + err.message);
       }
     });
 
