@@ -6,25 +6,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prozess-Interview</title>
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="180x180" href="/favicon-180.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=rf2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=rf2" />
+  <link rel="icon" type="image/png" sizes="180x180" href="/favicon-180.png?v=rf2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f0f13;
-      --bg-card: #1a1a22;
-      --bg-input: #12121a;
-      --accent: #6366f1;
-      --accent-hover: #818cf8;
-      --text: #e4e4e7;
-      --text-muted: #71717a;
-      --border: #27272d;
+      --bg: #f3efe6;
+      --bg-card: #fffdf7;
+      --bg-input: #fffdf7;
+      --accent: #e5432f;
+      --accent-hover: #c93a28;
+      --text: #1c1a17;
+      --text-muted: #857c6e;
+      --border: #d8d2c4;
       --radius: 10px;
-      --success: #22c55e;
+      --success: #3a7d44;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Barlow Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -114,7 +117,8 @@
     .chip.selected {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: #fffdf7;
+      font-weight: 600;
     }
 
     .btn-row {
@@ -133,7 +137,8 @@
     }
     .btn-primary {
       background: var(--accent);
-      color: #fff;
+      color: #fffdf7;
+      font-weight: 600;
     }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary {
@@ -144,7 +149,7 @@
     .btn-secondary:hover { border-color: var(--accent); color: var(--text); }
     .btn-success {
       background: var(--success);
-      color: #fff;
+      color: #fffdf7;
       font-size: 1.05rem;
       padding: 14px 28px;
     }
