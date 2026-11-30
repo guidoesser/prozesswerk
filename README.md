@@ -8,10 +8,11 @@ Kontakt: prozesswerk at mailbox dot org
 Gib einen Prozess in natürlicher Sprache ein (per Text oder Sprache), und die App erzeugt daraus ein vollständiges BPMN 2.0 Diagramm als importierbares BPMN-XML mit automatischem Layout. Das Ergebnis kann direkt im integrierten bpmn-js Editor visualisiert und nachbearbeitet werden.
 
 🛡️ **Selfhosted = maximaler Datenschutz** — deine Prozessbeschreibungen verlassen deinen Server nie. 🔌 **Beliebige KI einbindbar** — OpenAI, DeepSeek, Anthropic, Ollama, lokale LLMs: jeder OpenAI-kompatible API-Endpunkt funktioniert.
+<img width="951" height="745" alt="prozesswerk1" src="https://github.com/user-attachments/assets/cecc2e29-6eb3-4566-bf58-45f2def12d52" />
 
-<img width="1090" height="969" alt="prozesswerk1" src="https://github.com/user-attachments/assets/e9b3ba8a-bcbd-4361-ae90-d424aba76548" />
-<img width="1030" height="996" alt="prozesswerk2" src="https://github.com/user-attachments/assets/a4425389-2353-475e-816d-8ca2b5433c35" />
-<img width="1380" height="820" alt="prozesswerk3" src="https://github.com/user-attachments/assets/631124ee-91eb-4e70-bd75-e69004debf10" />
+<img width="924" height="671" alt="prozesswerk2" src="https://github.com/user-attachments/assets/cbd2d1c8-cd69-4ed1-a33d-ca1b6a1f33aa" />
+
+<img width="1204" height="749" alt="prozesswerk3" src="https://github.com/user-attachments/assets/13b261ae-a4aa-4ad4-b364-2cc26d2ab73d" />
 
 ---
 
