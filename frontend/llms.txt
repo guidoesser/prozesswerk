@@ -1,0 +1,26 @@
+# Prozesswerk — Text zu BPMN 2.0
+
+> Prozesswerk ist ein Web-Editor, der aus einer Prozessbeschreibung in natürlicher Sprache ein fertiges BPMN-2.0-Diagramm erzeugt — mit Rollen, Gateways und Fehlerpfaden.
+
+## Pages
+
+- [Prozesswerk-Editor](https://prozesswerk.guido-esser.de/): Text rein, BPMN 2.0 raus. Ein Prozess wird in wenigen Sätzen beschrieben — der Editor erzeugt daraus ein BPMN-2.0-Diagramm mit Rollen (Lanes), Gateways und Fehlerpfaden, das gespeichert, exportiert (BPMN/SVG) und über Aufrufaktivitäten mit anderen Diagrammen verknüpft werden kann. Auch per Spracheingabe.
+- [BPMN-Modellierer](https://prozesswerk.guido-esser.de/modeler.html): Klassischer BPMN-Editor zum Anpassen der erzeugten Diagramme, mit Bibliothek zum Speichern.
+
+## Frequent questions
+
+### Was ist Prozesswerk?
+
+Prozesswerk ist ein Web-Editor, der aus einer Prozessbeschreibung in natürlicher Sprache ein fertiges BPMN-2.0-Diagramm erzeugt — mit Rollen, Gateways und Fehlerpfaden.
+
+### Wie beschreibe ich einen Prozess?
+
+In ein paar Sätzen: Auslöser, beteiligte Rollen, Schritte in ihrer Reihenfolge, Entscheidungen mit ihren Bedingungen und Ausnahmen. Beispiel: „Wenn eine Bestellung eingeht, prüft der Vertrieb die Verfügbarkeit. Ist der Artikel verfügbar, legt die Sachbearbeitung die Bestellung an, sonst geht eine Benachrichtigung an den Kunden."
+
+### Was kostet Prozesswerk?
+
+Die Nutzung ist kostenlos. Erstellt Diagramme gehören dem Ersteller; sie lassen sich als BPMN-XML und SVG exportieren.
+
+## Contact
+
+Guido Trollmann-Eßer, Celle. guido.esser@mailbox.org

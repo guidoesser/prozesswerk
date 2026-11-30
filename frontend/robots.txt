@@ -1,0 +1,6 @@
+# Search engines, AI search and AI assistants are welcome.
+# The public pages are open; the API endpoints are not for crawlers.
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://prozesswerk.guido-esser.de/sitemap.xml
