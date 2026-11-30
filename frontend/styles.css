@@ -1,37 +1,39 @@
 /* Copyright (c) 2026 Guido Esser
  * Licensed under the MIT License — see LICENSE file for details. */
 /* ============================================================
-   Prozesswerk — Dark Theme Styles
+   Prozesswerk — Newsprint Theme (abgestimmt auf die Landingpage
+   prozessberatung.guido-esser.de)
    ============================================================ */
 
 :root {
-  --bg-primary: #1a1b26;
-  --bg-surface: #24283b;
-  --bg-surface-hover: #2a2f44;
-  --bg-elevated: #2f3349;
-  --bg-input: #1e2030;
-  --accent: #7aa2f7;
-  --accent-hover: #8ab4f8;
-  --accent-dim: #5a8bdf;
-  --text-primary: #c0caf5;
-  --text-secondary: #a9b1d6;
-  --text-muted: #565f89;
-  --text-inverse: #1a1b26;
-  --border: #3b4261;
-  --border-focus: #7aa2f7;
-  --success: #9ece6a;
-  --warning: #e0af68;
-  --error: #f7768e;
-  --error-bg: #2d1b24;
+  --bg-primary: #f3efe6;
+  --bg-surface: #fffdf7;
+  --bg-surface-hover: #f7f2e4;
+  --bg-elevated: #faf6ec;
+  --bg-input: #fffdf7;
+  --accent: #e5432f;
+  --accent-hover: #c93a28;
+  --accent-dim: #2f5fb0;
+  --text-primary: #1c1a17;
+  --text-secondary: #4a453d;
+  --text-muted: #857c6e;
+  --text-inverse: #f3efe6;
+  --border: #d8d2c4;
+  --border-focus: #e5432f;
+  --success: #3a7d44;
+  --warning: #b07d2b;
+  --error: #c22c1e;
+  --error-bg: #f7e3df;
   --radius: 10px;
   --radius-sm: 6px;
   --radius-lg: 14px;
-  --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow: 0 4px 18px rgba(28, 26, 23, 0.12);
+  --shadow-sm: 0 2px 8px rgba(28, 26, 23, 0.08);
   --transition: 0.2s ease;
-  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-    'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  --font: 'Barlow Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo,
+    Courier, monospace;
 }
 
 /* ---- Reset & Base ---- */
@@ -98,10 +100,9 @@ body {
 }
 
 .app-header .header-title {
-  background: linear-gradient(135deg, var(--accent), #bb9af7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-family: 'Libre Caslon Display', Georgia, 'Times New Roman', serif;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
 }
 
 .app-header .header-logo {
@@ -146,7 +147,7 @@ body {
 
 .header-links .config-example select:hover {
   background: var(--accent);
-  color: #fff;
+  color: var(--text-inverse);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M0 0l4 6 4-6z' fill='white'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
@@ -172,7 +173,7 @@ body {
 
 .header-link:hover {
   background: var(--accent);
-  color: #fff;
+  color: var(--text-inverse);
 }
 
 /* ---- Cards / Sections ---- */
@@ -187,7 +188,7 @@ body {
 
 .card:focus-within {
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 2px rgba(122, 162, 247, 0.15);
+  box-shadow: 0 0 0 2px rgba(229, 67, 47, 0.12);
 }
 
 /* ---- Config Status ---- */
@@ -267,7 +268,7 @@ body {
 
 .input-wrapper textarea:focus {
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 2px rgba(122, 162, 247, 0.15);
+  box-shadow: 0 0 0 2px rgba(229, 67, 47, 0.12);
 }
 
 /* ---- Mic Button ---- */
@@ -298,13 +299,13 @@ body {
 .mic-btn.recording {
   background: var(--error);
   border-color: var(--error);
-  color: #fff;
+  color: var(--text-inverse);
   animation: mic-pulse 1.2s ease-in-out infinite;
 }
 
 @keyframes mic-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(247, 118, 142, 0.4); }
-  50% { box-shadow: 0 0 0 8px rgba(247, 118, 142, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229, 67, 47, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(229, 67, 47, 0); }
 }
 
 /* ---- Primary Button ---- */
@@ -330,7 +331,7 @@ body {
 .btn-primary:hover {
   background: var(--accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(122, 162, 247, 0.3);
+  box-shadow: 0 4px 16px rgba(28, 26, 23, 0.15);
 }
 
 .btn-primary:active {
@@ -574,7 +575,7 @@ body {
 
 .iteration-section input:focus {
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 2px rgba(122, 162, 247, 0.15);
+  box-shadow: 0 0 0 2px rgba(229, 67, 47, 0.12);
 }
 
 /* ---- Downloads Section ---- */
@@ -595,7 +596,7 @@ body {
   border-radius: var(--radius);
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--text-inverse);
   cursor: pointer;
   transition: all var(--transition);
 }
@@ -623,7 +624,7 @@ body {
   border-radius: var(--radius);
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--text-inverse);
   cursor: pointer;
   transition: all var(--transition);
 }
@@ -703,7 +704,7 @@ details.guide-section summary:hover {
 .guide-content .guide-hint {
   margin-top: 14px;
   padding: 10px 14px;
-  background: rgba(122, 162, 247, 0.08);
+  background: rgba(47, 95, 176, 0.07);
   border-left: 3px solid var(--accent);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-size: 0.85rem;
