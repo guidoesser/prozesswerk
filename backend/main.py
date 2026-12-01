@@ -193,6 +193,22 @@ async def render(req: RenderRequest):
 # Frontend — Catch-all für alle Nicht-API-Routen
 # ═══════════════════════════════════════════════════════════════
 
+def render_impressum_link(html: str) -> str:
+    """Ersetzt den Footer-Platzhalter: Linkziel kommt aus IMPRESSUM_URL (Dokploy .env).
+
+    IMPRESSUM_URL nicht gesetzt  -> Standard (Impressum der Prozessberatung)
+    IMPRESSUM_URL=off            -> kein Impressum-Link
+    IMPRESSUM_URL=https://...    -> eigene URL
+    """
+    url = os.environ.get("IMPRESSUM_URL", "https://prozessberatung.guido-esser.de/impressum").strip()
+    if not url or url.lower() == "off":
+        link = ""
+    else:
+        link = ('<span style="margin:0 10px;color:var(--text-muted)">·</span>'
+                f'<a href="{url}" target="_blank" rel="noopener">Impressum</a>')
+    return html.replace("<!--IMPRESSUM_LINK-->", link)
+
+
 @app.get("/{path:path}")
 async def serve_frontend(path: str, request: Request):
     """Serve frontend static files. Falls back to index.html for SPA routing."""
@@ -214,12 +230,16 @@ async def serve_frontend(path: str, request: Request):
     # Serve existing files
     if os.path.isfile(real_path):
         mime_type, _ = mimetypes.guess_type(real_path)
+        if real_path.endswith(".html"):
+            with open(real_path, encoding="utf-8") as f:
+                return HTMLResponse(render_impressum_link(f.read()))
         return FileResponse(real_path, media_type=mime_type)
 
     # SPA fallback: serve index.html for non-file routes
     index_path = os.path.join(FRONTEND_DIR, "index.html")
     if os.path.isfile(index_path):
-        return FileResponse(index_path)
+        with open(index_path, encoding="utf-8") as f:
+            return HTMLResponse(render_impressum_link(f.read()))
 
     raise HTTPException(status_code=404, detail="Not found")
 
