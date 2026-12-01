@@ -10,6 +10,7 @@ services:
       - LLM_API_KEY=${LLM_API_KEY}
       - LLM_BASE_URL=${LLM_BASE_URL:-https://api.openai.com/v1}
       - LLM_MODEL=${LLM_MODEL:-gpt-4o}
+      - IMPRESSUM_URL=${IMPRESSUM_URL:-https://prozessberatung.guido-esser.de/impressum}
     volumes:
       - prozesswerk-data:/app/data
     networks:
